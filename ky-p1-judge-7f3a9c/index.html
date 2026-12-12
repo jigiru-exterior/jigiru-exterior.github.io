@@ -18,6 +18,9 @@
     --on-15: color-mix(in srgb, var(--surface) 15%, transparent);
     --on-08: color-mix(in srgb, var(--surface) 8%, transparent);
     --on-05: color-mix(in srgb, var(--surface) 5%, transparent);
+    /* P1手順3 第4回修正（2026-12-12）：待機線の単色。半透明を重ねると重なった場所だけ濃くなるため、
+       背景へ事前に混ぜた不透明の1色で描く（JS描画・静的層で共通） */
+    --wire-wait: color-mix(in srgb, var(--surface) 62%, var(--ink));
     --sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
     --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -102,12 +105,10 @@
   .wires .halo { stroke-width: 11; stroke-opacity: 0; }
   /* P1手順3 第3回修正（2026-12-12）：JS描画側の待機線が実線・不透明度.20で、静的層の破線と食い違い
      「破線が実線になって濃淡がある」と判定されたため、全導線を同じ破線（5 5）・同じ濃さへ統一する */
-  .wires .core { stroke: var(--on); stroke-width: 1.6; stroke-opacity: .6; stroke-dasharray: 5 5; }
-  .wires .core.c0 { stroke: var(--gold-soft); }
-  .wires .core.c1 { stroke: var(--shu-soft); }
-  .wires .core.c2 { stroke: var(--green-soft); }
-  .wires .core.jl { stroke: var(--on); }
-  .wires .core.gate { stroke: var(--gold); }
+  /* 第4回修正：経路ごとの core は待機時に描かない（重なる区間で半透明が積み重なり濃淡が出た）。
+     待機線は区間を1本化した .wait-seg だけを単色・不透明で描く。点灯時（.lit）は従来どおり core が光る */
+  .wires .core { stroke: var(--wire-wait); stroke-width: 1.6; stroke-opacity: 0; stroke-dasharray: 5 5; }
+  .wires .wait-seg { stroke: var(--wire-wait); stroke-width: 2; stroke-opacity: 1; stroke-dasharray: 5 5; }
   .wires .core.lit { stroke-width: 3.2; stroke-opacity: 1; stroke-dasharray: 10 7; animation: flowdash .4s linear infinite; }
   .wires .core.lit.flow-r { animation-direction: reverse; }
   /* v0.7：進行時の導線は虹色グラデーション（--rb は経路ごとのSVGグラデーション） */
@@ -142,30 +143,30 @@
   .sl-port.sl-right { left: calc(100% + 0.75px); top: 50%; }
   .sl-port.sl-gate { width: 14px; height: 14px; }
   .sl-wire { position: absolute; left: -8px; top: -7px; width: calc(50% + 8px); height: calc(100% + 12px);
-    border-top: 2px dashed var(--sl-tone, var(--gold-soft)); border-left: 2px dashed var(--sl-tone, var(--gold-soft));
-    opacity: .8; z-index: 0; }
+    border-top: 2px dashed var(--wire-wait); border-left: 2px dashed var(--wire-wait);
+    opacity: 1; z-index: 0; }
   .sl-wire::after { content: ""; position: absolute; right: -1px; top: 0; height: 8px;
-    border-right: 2px dashed var(--sl-tone, var(--gold-soft)); }
+    border-right: 2px dashed var(--wire-wait); }
   .sl-wire-gate { left: 50%; width: calc(50% + 8px); border-left: none;
-    border-right: 2px dashed var(--gold); }
+    border-right: 2px dashed var(--wire-wait); }
   .sl-wire-gate::after { right: auto; left: -1px; border-right: none;
-    border-left: 2px dashed var(--gold); }
+    border-left: 2px dashed var(--wire-wait); }
   .sl-up { display: none; position: absolute; left: -8px; top: -58px; height: 52px;
-    border-left: 2px dashed var(--sl-tone, var(--gold-soft)); opacity: .8; z-index: 0; }
+    border-left: 2px dashed var(--wire-wait); opacity: 1; z-index: 0; }
   .sl-spine { position: absolute; left: 7px; top: 208px; bottom: 0; z-index: 0;
-    border-left: 2px dashed var(--on-60); opacity: .9; }
+    border-left: 2px dashed var(--wire-wait); opacity: 1; }
   .sl-ladybus { position: absolute; left: 7px; top: 208px; width: calc(50% - 2px); z-index: 0;
-    border-top: 2px dashed var(--on-60); opacity: .9; }
+    border-top: 2px dashed var(--wire-wait); opacity: 1; }
   .sl-topbus { display: none; position: absolute; left: 7px; right: 7px; top: 208px; z-index: 0;
-    border-top: 2px dashed var(--on-60); opacity: .9; }
+    border-top: 2px dashed var(--wire-wait); opacity: 1; }
   .sl-gatespine { position: absolute; right: -1px; top: 152px; bottom: 430px; z-index: 0;
-    border-right: 2px dashed var(--gold); opacity: .9; }
+    border-right: 2px dashed var(--wire-wait); opacity: 1; }
   .sl-stub { position: absolute; left: calc(50% - 1px); top: 100%; height: 30px; z-index: 0;
-    border-left: 2px dashed var(--on-60); opacity: .9; }
+    border-left: 2px dashed var(--wire-wait); opacity: 1; }
   .sl-stub-lady { height: 20px; }
   .sl-stub-chouba { height: 24px; }
   .sl-gatestub { position: absolute; left: 100%; top: 50%; width: 64px; margin-top: -1px; z-index: 0;
-    border-top: 2px dashed var(--gold); opacity: .9; }
+    border-top: 2px dashed var(--wire-wait); opacity: 1; }
   @media (min-width: 760px) {
     .sl-up { display: block; }
     .sl-topbus { display: block; }
@@ -639,7 +640,7 @@
     chouba: { name: "帳場", role: "数値・帳簿・効果測定", quote: "数字は、実績どおりに。",
       t: { idle: "記帳を待っています", done: '月 <span class="num">' + yen(MONTHLY) + '円</span>／年 <span class="num">' + yen(MONTHLY * 12) + "円</span>（入力値）" } },
     senrigan: { name: "千里眼", role: "先見調査", quote: "先の風を、読みます。",
-      t: { idle: '<span class="num">実績データなし</span>（蓄積待ち）' } }
+      t: { idle: '<span class="num">実績データなし</span>（蓄積待ち）', work: "先見調査：旬と情勢の兆しを読み取り中", done: "先見調査の兆しを軍師へ引き継ぎ" } }
   };
   /* 並びは v0.3.1 案：調査→戦略→制作→検証の流れに合わせる */
   var COLS = [
@@ -653,13 +654,12 @@
   /* ===== 状態 → カード（最終形） ===== */
   function finalStates(p) {
     var s = {}; Object.keys(STAFF).forEach(function (k) { s[k] = ["idle", "idle"]; });
-    if (p === 2) s.kikimimi = ["work", "work"];
-    if (p === 3 || p === 4 || p === 5 || p === "R") ["kikimimi", "gunshi", "koyomi", "hittou", "eshi"].forEach(function (k) { s[k] = ["done", "done"]; });
+    if (p === 2) { s.kikimimi = ["work", "work"]; s.senrigan = ["work", "work"]; }
+    if (p === 3 || p === 4 || p === 5 || p === "R") ["kikimimi", "senrigan", "gunshi", "koyomi", "hittou", "eshi"].forEach(function (k) { s[k] = ["done", "done"]; });
     if (p === 3) s.bannin = ["idle", "pend"];
     if (p === 4) s.bannin = ["need", "need"];
     if (p === 5) { s.bannin = ["done", "done"]; s.hikyaku = ["done", "done"]; s.chouba = ["done", "done"]; }
     if (p === "R") { s.bannin = ["need", "reject"]; s.hittou = ["work", "rework"]; s.eshi = ["work", "rework"]; }
-    s.senrigan = ["idle", "idle"]; /* 常時：実績データなし */
     return s;
   }
   function liveState(p) {
@@ -857,17 +857,55 @@
   }
   /* v0.6 配線：レディ下の中央バス → 列ガター（カード間の隙間）→ 行間通路 → カード上辺の接続点。
      どの線分もカード矩形を横切らず、接続点とバーストはカードの辺に置く（アイコンには重ねない）。 */
+  /* 第4回修正：待機線は全経路の区間を集めて重なりを1本化し、単色・不透明で1回だけ描く。
+     経路ごとに半透明で描くと、共有区間（縦の幹・横のバス）だけ濃くなり濃淡が出るため */
+  function drawWaitSegs(polylines) {
+    var lines = {}; /* key: "v:x" / "h:y" -> [[a,b],...] */
+    polylines.forEach(function (pts) {
+      for (var i = 0; i + 1 < pts.length; i++) {
+        var a = pts[i], b = pts[i + 1];
+        if (Math.abs(a[0] - b[0]) < 0.6 && Math.abs(a[1] - b[1]) >= 0.6) {
+          var kv = "v:" + (Math.round(a[0] * 10) / 10);
+          (lines[kv] = lines[kv] || []).push([Math.min(a[1], b[1]), Math.max(a[1], b[1])]);
+        } else if (Math.abs(a[1] - b[1]) < 0.6 && Math.abs(a[0] - b[0]) >= 0.6) {
+          var kh = "h:" + (Math.round(a[1] * 10) / 10);
+          (lines[kh] = lines[kh] || []).push([Math.min(a[0], b[0]), Math.max(a[0], b[0])]);
+        }
+      }
+    });
+    var g = mk("g", { class: "wait-layer" });
+    Object.keys(lines).forEach(function (key) {
+      var ivs = lines[key].sort(function (p, q) { return p[0] - q[0]; });
+      var merged = [];
+      ivs.forEach(function (iv) {
+        var last = merged[merged.length - 1];
+        if (last && iv[0] <= last[1] + 0.6) last[1] = Math.max(last[1], iv[1]);
+        else merged.push([iv[0], iv[1]]);
+      });
+      var coord = Math.round(parseFloat(key.slice(2))); /* 整数座標へ寄せ、線の位置によるアンチエイリアスの濃淡を消す */
+      merged.forEach(function (iv) {
+        var a0 = Math.round(iv[0]), a1 = Math.round(iv[1]);
+        var d = key[0] === "v"
+          ? "M" + coord + "," + a0 + " L" + coord + "," + a1
+          : "M" + a0 + "," + coord + " L" + a1 + "," + coord;
+        g.appendChild(mk("path", { d: d, class: "wait-seg" }));
+      });
+    });
+    gPaths.insertBefore(g, gPaths.firstChild); /* 点灯する core より下に置く */
+  }
   function layoutWires() {
     /* JS有効時は静的SVGレイヤーを取り除き、実state駆動の描画へ引き継ぐ（反復3回目） */
     Array.prototype.forEach.call(document.querySelectorAll(".static-layer"), function (e) { e.remove(); });
     var keepLit = {}; Object.keys(PATHS).forEach(function (k) { keepLit[k] = PATHS[k].core.getAttribute("class"); });
     gPaths.innerHTML = ""; gPorts.innerHTML = ""; PATHS = {};
     if (getComputedStyle(document.getElementById("wires")).display === "none") return;
+    var waitPts = [];
     var J = box(document.getElementById("nJigil")), L = box(document.getElementById("nLady"));
     var RC = box(document.getElementById("rowC"));
     var lx = L.l + L.w / 2, lyC = L.t + L.h / 2;
     var hTop = L.b + Math.max(10, (RC.t - L.b) / 2); /* レディとカード群の間の開いた帯の中央バス */
     /* ジギル → レディ（縦の短い接続） */
+    waitPts.push([[lx, J.b], [lx, L.t]]);
     PATHS.jl = mkWire(rpath([[lx, J.b], [lx, L.t]], 0), "core jl");
     PATHS.jl.p0 = [lx, J.b]; PATHS.jl.p1 = [lx, L.t];
     portDot(lx, J.b - 0.75, "var(--gold-soft)", 3.6);
@@ -882,6 +920,7 @@
         var gx = C.l - 7;   /* 列ガター：カード左の隙間中央 */
         var cy = C.t - 6;   /* 行間通路：カード上辺の6px上 */
         var pts = dedupe([[lx, L.b], [lx, hTop], [gx, hTop], [gx, cy], [cx, cy], [cx, C.t]]);
+        waitPts.push(pts);
         PATHS[id] = mkWire(rpath(pts, 7), "core c" + ci);
         PATHS[id].p0 = [lx, L.b]; PATHS[id].p1 = [cx, C.t];
         portDot(cx, C.t + 0.75, col.c, 3.4);
@@ -890,6 +929,7 @@
     /* SP幅：帳場下から関所パネル方向へ短い破線スタブ（静的層 sl-stub-chouba と同仕様） */
     if (window.matchMedia("(max-width: 759px)").matches && cardEl.chouba) {
       var CH = box(cardEl.chouba), chx = CH.l + CH.w / 2;
+      waitPts.push([[chx, CH.b], [chx, CH.b + 24]]);
       mkWire(rpath([[chx, CH.b], [chx, CH.b + 24]], 0), "core c2");
       portDot(chx, CH.b - 0.75, "var(--green-soft)", 3.4);
     }
@@ -897,10 +937,12 @@
     var B = box(cardEl.bannin);
     var bcx = B.l + B.w / 2, g3 = B.r + 7, bcy = B.t - 6;
     var gpts = dedupe([[L.r, lyC], [g3, lyC], [g3, bcy], [bcx, bcy], [bcx, B.t]]);
+    waitPts.push(gpts);
     PATHS.gate = mkWire(rpath(gpts, 7), "core gate");
     PATHS.gate.p0 = [L.r, lyC]; PATHS.gate.p1 = [bcx, B.t];
     portDot(L.r - 0.75, lyC, "var(--gold)", 3.6);
     portDot(bcx, B.t + 0.75, "var(--gold)", 3.8);
+    drawWaitSegs(waitPts);
     Array.prototype.slice.call(defsEl.querySelectorAll("linearGradient")).forEach(function (g) { g.remove(); });
     Object.keys(PATHS).forEach(function (k) { PATHS[k].grad = makeRainbowGrad(k); PATHS[k].rgrad = makeRedGrad(k); });
     Object.keys(keepLit).forEach(function (k) { if (PATHS[k]) { PATHS[k].core.setAttribute("class", keepLit[k]); if (keepLit[k].indexOf("lit-rainbow") >= 0) setRainbow(k, keepLit[k].indexOf("flow-r") >= 0); if (keepLit[k].indexOf("lit-red") >= 0) setRed(k, keepLit[k].indexOf("flow-r") >= 0); } });
@@ -1277,12 +1319,16 @@
       ping("nLady"); particle("kikimimi", "req", false, 950);
       log("レディ → きき耳", "問答の進行を依頼", "ev");
       at(950, function () { recv("kikimimi"); setCard("kikimimi", "work", "work"); log("きき耳", "STEP 1／前提条件の聞き取りを開始", "ev"); });
+      /* 第4回修正：前工程の流れに千里眼を組み込む。聞き取りに続いて先見調査が発動し、軍師の戦略・仮説へつながる */
+      at(1750, function () { ping("nLady"); particle("senrigan", "req", false, 950); log("レディ → 千里眼", "先見調査を依頼", "ev"); });
+      at(2700, function () { recv("senrigan"); setCard("senrigan", "work", "work"); log("千里眼", "先見調査を開始（旬と情勢の兆しを読み取り中）", "ev"); });
       return;
     }
     if (p === 3) {
-      applyFinal(1); setCard("kikimimi", "work", "work");
-      particle("kikimimi", "done", true, 950);
+      applyFinal(1); setCard("kikimimi", "work", "work"); setCard("senrigan", "work", "work");
+      particle("kikimimi", "done", true, 950); particle("senrigan", "done", true, 950);
       at(0, function () { setCard("kikimimi", "done", "done", true); log("きき耳", "要望の核を抽出（完了）", "done"); });
+      at(0, function () { setCard("senrigan", "done", "done", true); log("千里眼", "先見調査の兆しを軍師へ引き継ぎ（完了）", "done"); });
       at(950, function () { ping("nLady"); });
       var groups = [["gunshi"], ["koyomi"], ["hittou", "eshi"]];
       var reqText = { gunshi: "虎の巻の仮説づくりを依頼", koyomi: "12か月カレンダーを依頼", hittou: "訴求文と制作指示を依頼" };
