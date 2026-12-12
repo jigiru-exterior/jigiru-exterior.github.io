@@ -100,12 +100,14 @@
   .wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
   .wires path { fill: none; stroke-linecap: round; transition: stroke-opacity .35s, stroke-width .35s; }
   .wires .halo { stroke-width: 11; stroke-opacity: 0; }
-  .wires .core { stroke: var(--on); stroke-width: 1.3; stroke-opacity: .20; }
+  /* P1手順3 第3回修正（2026-12-12）：JS描画側の待機線が実線・不透明度.20で、静的層の破線と食い違い
+     「破線が実線になって濃淡がある」と判定されたため、全導線を同じ破線（5 5）・同じ濃さへ統一する */
+  .wires .core { stroke: var(--on); stroke-width: 1.6; stroke-opacity: .6; stroke-dasharray: 5 5; }
   .wires .core.c0 { stroke: var(--gold-soft); }
   .wires .core.c1 { stroke: var(--shu-soft); }
   .wires .core.c2 { stroke: var(--green-soft); }
-  .wires .core.jl { stroke: var(--on); stroke-width: 1.6; stroke-opacity: .35; }
-  .wires .core.gate { stroke: var(--gold); stroke-width: 1.6; stroke-opacity: .45; stroke-dasharray: 2 6; }
+  .wires .core.jl { stroke: var(--on); }
+  .wires .core.gate { stroke: var(--gold); }
   .wires .core.lit { stroke-width: 3.2; stroke-opacity: 1; stroke-dasharray: 10 7; animation: flowdash .4s linear infinite; }
   .wires .core.lit.flow-r { animation-direction: reverse; }
   /* v0.7：進行時の導線は虹色グラデーション（--rb は経路ごとのSVGグラデーション） */
@@ -141,7 +143,7 @@
   .sl-port.sl-gate { width: 14px; height: 14px; }
   .sl-wire { position: absolute; left: -8px; top: -7px; width: calc(50% + 8px); height: calc(100% + 12px);
     border-top: 2px dashed var(--sl-tone, var(--gold-soft)); border-left: 2px dashed var(--sl-tone, var(--gold-soft));
-    opacity: .9; z-index: 0; }
+    opacity: .8; z-index: 0; }
   .sl-wire::after { content: ""; position: absolute; right: -1px; top: 0; height: 8px;
     border-right: 2px dashed var(--sl-tone, var(--gold-soft)); }
   .sl-wire-gate { left: 50%; width: calc(50% + 8px); border-left: none;
@@ -149,7 +151,7 @@
   .sl-wire-gate::after { right: auto; left: -1px; border-right: none;
     border-left: 2px dashed var(--gold); }
   .sl-up { display: none; position: absolute; left: -8px; top: -58px; height: 52px;
-    border-left: 2px dashed var(--sl-tone, var(--gold-soft)); opacity: .9; z-index: 0; }
+    border-left: 2px dashed var(--sl-tone, var(--gold-soft)); opacity: .8; z-index: 0; }
   .sl-spine { position: absolute; left: 7px; top: 208px; bottom: 0; z-index: 0;
     border-left: 2px dashed var(--on-60); opacity: .9; }
   .sl-ladybus { position: absolute; left: 7px; top: 208px; width: calc(50% - 2px); z-index: 0;
@@ -868,9 +870,9 @@
     /* ジギル → レディ（縦の短い接続） */
     PATHS.jl = mkWire(rpath([[lx, J.b], [lx, L.t]], 0), "core jl");
     PATHS.jl.p0 = [lx, J.b]; PATHS.jl.p1 = [lx, L.t];
-    portDot(lx, J.b, "var(--gold-soft)", 3.6);
-    portDot(lx, L.t, "var(--shu-soft)", 3.6);
-    portDot(lx, L.b, "var(--shu-soft)", 3.6);
+    portDot(lx, J.b - 0.75, "var(--gold-soft)", 3.6);
+    portDot(lx, L.t + 0.75, "var(--shu-soft)", 3.6);
+    portDot(lx, L.b - 0.75, "var(--shu-soft)", 3.6);
     /* レディ → 各カード（番人以外） */
     COLS.forEach(function (col, ci) {
       col.ids.forEach(function (id) {
@@ -882,17 +884,23 @@
         var pts = dedupe([[lx, L.b], [lx, hTop], [gx, hTop], [gx, cy], [cx, cy], [cx, C.t]]);
         PATHS[id] = mkWire(rpath(pts, 7), "core c" + ci);
         PATHS[id].p0 = [lx, L.b]; PATHS[id].p1 = [cx, C.t];
-        portDot(cx, C.t, col.c, 3.4);
+        portDot(cx, C.t + 0.75, col.c, 3.4);
       });
     });
+    /* SP幅：帳場下から関所パネル方向へ短い破線スタブ（静的層 sl-stub-chouba と同仕様） */
+    if (window.matchMedia("(max-width: 759px)").matches && cardEl.chouba) {
+      var CH = box(cardEl.chouba), chx = CH.l + CH.w / 2;
+      mkWire(rpath([[chx, CH.b], [chx, CH.b + 24]], 0), "core c2");
+      portDot(chx, CH.b - 0.75, "var(--green-soft)", 3.4);
+    }
     /* レディ ⇔ 番人（関所ライン）：右外周ガター経由で戻す */
     var B = box(cardEl.bannin);
     var bcx = B.l + B.w / 2, g3 = B.r + 7, bcy = B.t - 6;
     var gpts = dedupe([[L.r, lyC], [g3, lyC], [g3, bcy], [bcx, bcy], [bcx, B.t]]);
     PATHS.gate = mkWire(rpath(gpts, 7), "core gate");
     PATHS.gate.p0 = [L.r, lyC]; PATHS.gate.p1 = [bcx, B.t];
-    portDot(L.r, lyC, "var(--gold)", 3.6);
-    portDot(bcx, B.t, "var(--gold)", 3.8);
+    portDot(L.r - 0.75, lyC, "var(--gold)", 3.6);
+    portDot(bcx, B.t + 0.75, "var(--gold)", 3.8);
     Array.prototype.slice.call(defsEl.querySelectorAll("linearGradient")).forEach(function (g) { g.remove(); });
     Object.keys(PATHS).forEach(function (k) { PATHS[k].grad = makeRainbowGrad(k); PATHS[k].rgrad = makeRedGrad(k); });
     Object.keys(keepLit).forEach(function (k) { if (PATHS[k]) { PATHS[k].core.setAttribute("class", keepLit[k]); if (keepLit[k].indexOf("lit-rainbow") >= 0) setRainbow(k, keepLit[k].indexOf("flow-r") >= 0); if (keepLit[k].indexOf("lit-red") >= 0) setRed(k, keepLit[k].indexOf("flow-r") >= 0); } });
@@ -1338,17 +1346,21 @@
 
   /* ===== 検証ハーネス（本番表示とは分離。実state未接続でも見た目検証だけを行う） ===== */
   var verifyMode = false;
-  var VERIFY_CLIENTS = [{ id: "self", name: "自社スペース" }, { id: "c2", name: "第2社" }];
+  /* P1手順3 第3回修正（2026-12-12）：検証操作がクライアント一覧（5社）を検証用2件へ
+     置き換えてしまい、状態切替後にセレクターで他社が選べなくなっていた。
+     検証は実stateの表示（ティッカー・セレクター）を書き換えず、選択中クライアントの
+     見た目だけを一時的に切り替える。実phaseは保存して戻す。 */
   function enterVerify() {
-    if (verifyMode) return;
-    verifyMode = true;
-    snap = { connected: false, verify: true, selectedClientId: "self", clients: VERIFY_CLIENTS.map(function (c) { return { id: c.id, name: c.name, phase: 1, updatedAt: null, metrics: null, gate: null }; }), staff: null, log: [], event: null };
-    CLIENTS = VERIFY_CLIENTS.slice();
-    store.clients = {}; VERIFY_CLIENTS.forEach(function (c) { store.clients[c.id] = { p: 1, at: null, metrics: null, gate: null }; });
-    store.selected = "self"; store.log = [];
-    renderClientOptions(); renderStatic();
+    if (snap && snap.connected) verifyMode = true; /* 検証中はポーリングで本番表示へ割り込まない */
   }
-  function verifyRun(p) { enterVerify(); playPhase(p, true); renderOthers(); }
+  function verifyRun(p) {
+    enterVerify();
+    var cs = store.clients[store.selected];
+    var realP = cs ? cs.p : null;
+    playPhase(p, true);
+    if (cs) cs.p = realP; /* ティッカー等の実state表示へ検証phaseを持ち込まない */
+    renderOthers();
+  }
 
   /* ===== UI ===== */
   var mkBtns = document.getElementById("mkBtns");
