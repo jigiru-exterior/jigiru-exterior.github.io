@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>グラン様 FUSI受け皿LP ワイヤーモック v0.4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;background:#14120f;color:#f3ede2}
+.note{font-family:sans-serif;font-size:12px;line-height:1.8;background:#fff8e6;color:#4a3f1d;padding:12px 16px;text-align:center}
+.note b{color:#7a5b14}
+.lp{max-width:480px;margin:0 auto;background:#1c1915}
+.photo{display:flex;align-items:center;justify-content:center;text-align:center;font-family:sans-serif;font-size:12px;letter-spacing:.08em;line-height:1.8;color:#e8dcc3;border:1px dashed rgba(232,220,195,.45);background:linear-gradient(160deg,#2b2f2a,#171a16 55%,#0f0e0c);padding:16px}
+.badge{display:inline-block;font-family:sans-serif;font-size:10px;letter-spacing:.18em;color:#1c1915;background:#c9a35c;border-radius:2px;padding:3px 8px;margin-bottom:10px}
+.hero .photo{height:340px;border:none;background:linear-gradient(165deg,#3a4038,#141612 60%,#0b0a09)}
+.hero h1{font-size:31px;line-height:1.5;font-weight:600;padding:28px 28px 8px;letter-spacing:.06em}
+.hero p{font-size:15px;line-height:1.9;color:#d8cdb4;padding:0 28px}
+.cta{display:flex;gap:10px;padding:22px 28px 0}
+.cta a{flex:1;text-align:center;text-decoration:none;font-family:sans-serif;font-size:14px;font-weight:700;padding:15px 6px;border-radius:4px}
+.cta .main{background:#c9a35c;color:#1c1915}
+.cta .line{background:#f3ede2;color:#1c1915}
+.free{font-family:sans-serif;font-size:12px;text-align:center;color:#bdb096;padding:10px 28px 28px}
+section{padding:36px 28px;border-top:1px solid rgba(243,237,226,.12)}
+.kicker{font-family:sans-serif;font-size:11px;letter-spacing:.3em;color:#c9a35c;margin-bottom:12px}
+h2{font-size:22px;line-height:1.6;font-weight:600;margin-bottom:14px}
+section p{font-size:14.5px;line-height:2;color:#e2d9c6}
+.daihyo{font-size:21px;line-height:1.8;color:#f3ede2;border-left:3px solid #c9a35c;padding:4px 0 4px 18px;margin:6px 0 18px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.four div{border:1px solid rgba(201,163,92,.45);padding:14px;font-family:sans-serif;font-size:12.5px;text-align:center;line-height:1.7}
+.four b{display:block;font-family:serif;font-size:17px;color:#c9a35c;margin-bottom:4px}
+.scene{margin-top:24px}
+.scene .photo{height:170px;margin-bottom:12px}
+.scene h3{font-size:17px;margin-bottom:6px}
+.proof{background:#f3ede2;color:#26221b}
+.proof .kicker{color:#9a7a35}
+.proof p{color:#3d372c}
+.nums{display:flex;gap:10px;margin:18px 0}
+.nums div{flex:1;text-align:center;border-top:2px solid #c9a35c;padding-top:10px;font-family:sans-serif;font-size:11px;line-height:1.6}
+.nums b{display:block;font-family:serif;font-size:23px}
+.proof .photo{height:150px;background:linear-gradient(160deg,#8b927f,#4c5245);color:#fff;border:none;margin-top:14px}
+.timeline{margin-top:20px;font-family:sans-serif;font-size:13px;line-height:1.8}
+.timeline div{display:flex;gap:14px;padding:10px 0;border-top:1px solid rgba(243,237,226,.14)}
+.timeline b{color:#c9a35c;min-width:86px;font-weight:700}
+.value{margin-top:22px;font-size:19px;line-height:1.9;text-align:center;color:#f3ede2}
+.value small{display:block;font-family:sans-serif;font-size:11px;color:#bdb096;margin-top:8px;line-height:1.7}
+.villa .photo{height:190px}
+.steps{display:grid;gap:10px;margin-top:16px;font-family:sans-serif;font-size:13.5px}
+.steps div{background:rgba(243,237,226,.07);padding:13px 15px;line-height:1.7}
+.steps b{color:#c9a35c}
+.promise{margin-top:18px;border-left:3px solid #c9a35c;padding:6px 0 6px 16px;font-size:15px;line-height:1.9}
+.faq div{border-top:1px solid rgba(243,237,226,.15);padding:14px 0}
+.faq b{font-size:14.5px}
+.faq p{font-size:13.5px;margin-top:6px}
+.adflow{background:#100e0b}
+.adcard{border:1px solid rgba(243,237,226,.18);border-radius:6px;overflow:hidden;background:#000}
+.adcard .photo{height:200px;border:none;background:linear-gradient(160deg,#4a4436,#1a1712 60%,#0b0a09)}
+.admeta{padding:14px 16px;font-family:sans-serif}
+.admeta .t{font-size:15px;font-weight:700;color:#fff;line-height:1.5}
+.admeta .d{font-size:12px;color:#bdb096;line-height:1.7;margin-top:5px}
+.arrow{text-align:center;font-size:22px;color:#c9a35c;padding:14px 0 4px}
+.arrow small{display:block;font-family:sans-serif;font-size:11px;color:#bdb096;letter-spacing:.12em;margin-top:4px}
+.lpmini{border:1px solid rgba(201,163,92,.5);border-radius:6px;padding:18px 20px;text-align:center}
+.lpmini .h{font-size:20px;line-height:1.6}
+.lpmini p{font-size:12.5px;margin-top:6px}
+.check{font-family:sans-serif;font-size:12.5px;line-height:1.9;background:#fff8e6;color:#4a3f1d;padding:20px 22px}
+.check b{color:#7a5b14}
+.check ul{margin:8px 0 0 18px}
+footer{padding:28px;font-family:sans-serif;font-size:11.5px;line-height:1.8;color:#bdb096;text-align:center}
+</style>
+</head>
+<body>
+<div class="note"><b>ワイヤーモック v0.4（2026-12-11）</b><br>構成案v0.4の絵。写真枠はすべて「グラン様の実施工写真に差し替え」前提で、生成画像で施工事例を装わない。<br>GFC反映点には <b>NEW</b> の印を付けた。12月18日定例会のイメージ共有用（未受注）。</div>
+<div class="lp">
+
+  <div class="hero">
+    <div class="photo">実施工写真（全景・夕景）<br>門を抜ける瞬間：車寄せから玄関へのアプローチが伝わる構図</div>
+    <h1>外構は、家の格を決める。</h1>
+    <p>帰宅のたびに、誇らしくなる門まわりを。</p>
+    <div class="cta"><a class="main" href="#">ご相談のご予約</a><a class="line" href="#">LINE相談</a></div>
+    <p class="free">ご相談・お見積もりは無料です（対応エリア：全国／プールは大阪府のみ）</p>
+  </div>
+
+  <section>
+    <span class="badge">NEW ・ GFC反映</span>
+    <div class="kicker">MESSAGE</div>
+    <p class="daihyo">今の外構に、どこか<br>物足りなさはありませんか。</p>
+    <p>広さや設備の数ではなく、帰宅から玄関までの「格」が、家の印象を決めます。物差しは4つだけです。</p>
+    <div class="four">
+      <div><b>門まわり</b>家の顔が決まる場所</div>
+      <div><b>アプローチ</b>帰宅の数歩の格</div>
+      <div><b>植栽</b>季節と年月が育てる景色</div>
+      <div><b>光</b>夜の帰り道を安全で美しく</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">SCENES</div>
+    <h2>暮らしの場面で、選ぶ。</h2>
+    <div class="scene"><div class="photo">実施工写真：車寄せ〜玄関</div><h3>帰宅</h3><p>車寄せから玄関まで、雨の日も濡れずに。帰るたびに、家の格を感じる数歩を。</p></div>
+    <div class="scene"><div class="photo">実施工写真：テラスと緑</div><h3>くつろぎ</h3><p>庭とつながるテラス、室内から見える緑。休日の時間が、家の外へ広がります。</p></div>
+    <div class="scene"><div class="photo">実施工写真：夜の足元と植栽の光</div><h3>夜</h3><p>足元と植栽の光で、帰り道が安全で美しい。夜景は、家の格の証しです。</p></div>
+  </section>
+
+  <section class="proof">
+    <div class="kicker">PROOF</div>
+    <h2>実績と評価</h2>
+    <p>Japan Brand Collection 2026「究極の住まい造り BEST100」掲載</p>
+    <div class="nums">
+      <div><b>5.0</b>Houzz評価</div>
+      <div><b>43件</b>Houzzレビュー</div>
+      <div><b>2022〜2025</b>Best of Houzz サービス賞</div>
+    </div>
+    <p>平均依頼コスト200万円以上。谷社長のお話では、Instagramからの来社客の3割が受注に至っています（母数・期間は月次共有で一緒に裏付けを作る前提）。</p>
+    <div class="photo">施工事例3件（何をどう格上げしたか）<br>実施工写真のみ</div>
+  </section>
+
+  <section>
+    <span class="badge">NEW ・ 語り方をGFC型へ</span>
+    <div class="kicker">STORY</div>
+    <h2>谷社長の章（想いの章）</h2>
+    <p>受け継がれてきたものが、家の格を作ります。時間の格から、価値の言葉へ。</p>
+    <div class="timeline">
+      <div><b>6歳〜</b><span>尺八を続ける</span></div>
+      <div><b>2020年</b><span>NHK「日本の芸能」出演</span></div>
+      <div><b>2回</b><span>大阪文化祭賞</span></div>
+      <div><b>2026年4月</b><span>大阪音楽大学 尺八講師 着任</span></div>
+      <div><b>座右の銘</b><span>「大器晩成」</span></div>
+    </div>
+    <p class="value">外構は、家の顔ではなく、<br>暮らしの風姿そのものです。<small>文面は方向の案。最終文面・肖像写真・物語の掲載可否は定例会で谷社長の言葉として確認する</small></p>
+  </section>
+
+  <section class="villa">
+    <div class="kicker">KARUIZAWA VILLA</div>
+    <h2>軽井沢ヴィラ（構想）</h2>
+    <div class="photo">完成後に実写真で差し替える枠<br>完成前は構想としてのみ触れ、実績に見せない</div>
+    <p style="margin-top:14px">泊まって格を体験する接点として、完成が見えたら本制作（宿泊体験・予約導線）を追加提案します。完成時期・プール設営・宿泊導線は定例会で確認します。</p>
+  </section>
+
+  <section>
+    <div class="kicker">FLOW</div>
+    <h2>ご相談の流れ</h2>
+    <div class="steps">
+      <div><b>1</b>　ご相談のご予約（ご希望の日時をお知らせください）</div>
+      <div><b>2</b>　現地調査</div>
+      <div><b>3</b>　ご提案（理想の姿から逆算してお見積もり）</div>
+    </div>
+    
+  </section>
+
+  <section class="adflow">
+    <span class="badge">NEW ・ 広告→LP接続</span>
+    <div class="kicker">AD → LP</div>
+    <h2>広告で掴んだ言葉を、LPで受け止める</h2>
+    <div class="adcard">
+      <div class="photo">広告の1枚絵：門を抜ける瞬間＋暮らしの場面<br>（実施工写真1枚。文字は絵に入れない）</div>
+      <div class="admeta">
+        <div class="t">家の格を決める外構</div>
+        <div class="d">YouTube広告（Demand Gen）の見え方イメージ。タイトルと説明文で語り、絵は瞬間で掴む。1月テストの媒体候補（定例会で確認）。</div>
+      </div>
+    </div>
+    <div class="arrow">↓<small>核語「家の格」を揃える</small></div>
+    <div class="lpmini">
+      <div class="h">外構は、家の格を決める。</div>
+      <p>クリック直後に同じ言葉が見えるので、離脱を減らせる</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="kicker">FAQ</div>
+    <h2>よくある質問</h2>
+    <div><b>価格の目安は？</b><p>理想の姿から逆算してお見積もりいたします。金額目安表は置きません。</p></div>
+    <div><b>相談だけでもよいですか？</b><p>はい。ご相談・お見積もりは無料です。</p></div>
+    <div><b>対応エリアは？</b><p>全国に対応します。プールのご相談は大阪府のみです。</p></div>
+  </section>
+
+  <section>
+    <div class="cta" style="padding:0"><a class="main" href="#">ご相談のご予約</a><a class="line" href="#">LINE相談</a></div>
+    <p class="free" style="padding-bottom:0">英語・中国語の要約ページは別途用意し計測を分ける</p>
+  </section>
+
+  <div class="check">
+    <b>12月18日 定例会で取る合意3点</b>
+    <ul>
+      <li>FUSI代替案の方向（国内の実績資産＋接点で認知を作る）</li>
+      <li>受け皿LP着手 100,000円（ヴィラ章は枠、完成後に実写真差し替え）</li>
+      <li>問い合わせ実数の月次共有</li>
+    </ul>
+    <b style="display:block;margin-top:12px">このモックで確認したい点（はい／いいえ）</b>
+    <ul>
+      <li>掴み文「外構は、家の格を決める。」と不安代弁1行の入り方</li>
+      <li>谷社長の肖像・物語の掲載可否と、価値の言語化の文面</li>
+      <li>1月テスト媒体にYouTube面（Demand Gen）を入れるか</li>
+      <li>ヴィラ完成時期・プール設営・宿泊導線／プール訴求範囲の契約確認</li>
+    </ul>
+  </div>
+
+  <footer>グラン様 FUSI受け皿LP ワイヤーモック v0.4（2026-12-11）<br>構成の正本：グラン_FUSI受け皿LP構成案_v0.4_2026-12-11.md</footer>
+</div>
+</body>
+</html>
